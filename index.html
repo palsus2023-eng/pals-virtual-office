@@ -21,7 +21,7 @@ section.content{padding:clamp(2.5rem,5vw,4rem) 0}.muted{color:var(--muted)}.card
 <div class="hero"><div class="wrap hero-grid">
 <div><p class="eyebrow">Paralegal Assistant Law Support LLC</p><h1>Live Virtual Office</h1><p>Get help organizing documents, preparing a filing packet, or understanding the next procedural step. Start online from wherever you are.</p>
 <div class="actions"><a class="btn gold" href="https://buy.stripe.com/28E7sKas61Ph7Qe70e2oE0n" target="_blank" rel="noopener">Start $25 consultation</a><a class="btn light" href="#diagnostic">Start free diagnostic</a></div></div>
-<aside class="panel" aria-label="How booking works"><h2>Book a consultation</h2><p><strong>$25 for 30 minutes</strong></p><ol><li>Pay securely through Stripe.</li><li>Choose an available time on Google Calendar after checkout.</li><li>Join Google Meet from your Calendar confirmation email.</li></ol><p>Monday–Friday, 9 a.m.–5 p.m. Pacific</p></aside>
+<aside class="panel" aria-label="How booking works"><h2>Book a consultation</h2><p><strong>$25 for 30 minutes</strong></p><ol><li>Pay securely through Stripe.</li><li>Follow the booking instructions after checkout, or contact the office with your receipt reference.</li><li>Join Google Meet using your confirmed appointment invitation.</li></ol><p>Monday–Friday, 9 a.m.–5 p.m. Pacific</p></aside>
 </div></div>
 <section class="content" id="services"><div class="wrap"><h2>What we can help with</h2><div class="cards">
 <article class="card"><h3>Document preparation</h3><p>Organize information and prepare documents using the details you provide.</p></article>
@@ -33,11 +33,11 @@ section.content{padding:clamp(2.5rem,5vw,4rem) 0}.muted{color:var(--muted)}.card
 <label for="service">What do you need help with?</label><select id="service"><option value="">Choose a service</option><option value="documents">Document preparation</option><option value="filing">Court filing support</option><option value="estate">Trusts, wills, and estates</option><option value="business">Corporate and business documents</option></select>
 <p class="result" id="result" role="status"></p><p>Keep private case details, identification numbers, and attachments out of your initial email.</p><a class="btn dark" id="contact" href="mailto:palsus2023@gmail.com?subject=Virtual%20Office%20diagnostic">Email the Virtual Office</a></div></div></section>
 <section class="content" id="help"><div class="wrap"><h2>Appointment help</h2>
-<details><summary>I paid. How do I confirm my appointment?</summary><p>Select a time on Google Calendar after checkout. Your appointment is confirmed when you receive the Calendar invitation. If checkout completed and the booking page did not open, contact the office with your receipt reference.</p></details>
+<details><summary>I paid. How do I confirm my appointment?</summary><p>Your appointment is confirmed only when you receive a Calendar invitation. If checkout completed and the booking page did not open, contact the office with your receipt reference.</p></details>
 <details><summary>Where do I find my Google Meet link?</summary><p>Open the Calendar invitation or its confirmation email and select Join with Google Meet. Check the date and time zone before joining. If your invitation is missing, email the office.</p></details>
 <details><summary>How do I change or check my booking?</summary><p>Use your original Calendar confirmation or contact <a href="mailto:palsus2023@gmail.com?subject=Virtual%20Office%20booking%20help">the office</a> with your appointment date and time. Keep the confirmation private because it can include controls that change the booking.</p></details>
 </div></section>
-</main>
+<section class="content" id="reception"><div class="wrap"><h2>Virtual receptionist</h2><p>Automated service guide — no legal advice. Do not enter confidential information.</p><div class="diagnostic"><label for="question">How can we help?</label><select id="question"><option value="">Choose a topic</option><option value="price">Consultation price</option><option value="hours">Office hours</option><option value="paid">Already paid</option><option value="documents">Document assistance</option></select><p id="answer" role="status"></p><a class="btn dark" href="mailto:palsus2023@gmail.com?subject=Virtual%20Office%20appointment%20request">Request appointment by email</a></div></div></section></main>
 <footer><div class="wrap"><p><strong>Paralegal Assistant Law Support LLC</strong></p><p>Document and procedural assistance only. We do not provide legal advice or court representation.</p><p><a href="mailto:palsus2023@gmail.com">palsus2023@gmail.com</a></p></div></footer>
 <script>
 const services = {
@@ -57,6 +57,8 @@ function updateDiagnostic() {
 }
 serviceSelect.addEventListener('change', updateDiagnostic);
 updateDiagnostic();
+const answers={price:'A 30-minute consultation costs $25. Use the secure checkout above.',hours:'Monday–Friday, 9 a.m.–5 p.m. Pacific.',paid:'Email the office with your receipt reference to confirm your appointment. Do not send card information.',documents:'Use the free diagnostic above to identify what documents to gather.'};
+document.querySelector('#question').addEventListener('change',e=>{document.querySelector('#answer').textContent=answers[e.target.value]||'';});
 </script>
 </body>
 </html>
