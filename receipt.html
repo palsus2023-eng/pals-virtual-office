@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultation booking | PALS</title>
+<style>body{font:1.125rem system-ui;background:#f8f5ed;color:#16263e;margin:4rem auto;padding:1rem;max-width:36rem}button{font:inherit;padding:.5rem 1rem}a{color:inherit}</style>
+<main>
+<h1>Consultation booking</h1>
+<p id="status" role="status">Verifying your Stripe payment and checking your appointment.</p>
+<button id="retry" hidden>Check again</button>
+<p>If you need help, <a href="mailto:palsus2023@gmail.com">email the office</a> with the receipt reference from Stripe.</p>
+<p><a href="/">Return to the Virtual Office</a></p>
+</main>
+<script>
+const sessionId = new URLSearchParams(location.search).get('session_id') || sessionStorage.getItem('palsCheckout');
+if (sessionId) sessionStorage.setItem('palsCheckout', sessionId);
+history.replaceState(null, '', '/receipt');
+async function checkBooking() {
+  const status = document.getElementById('status');
+  const button = document.getElementById('retry');
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/booking', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({sessionId})
+    });
+    if (!response.ok) throw Error();
+    const booking = await response.json();
+    status.textContent = 'Your appointment is confirmed for ' + booking.time +
+      '. Check your email for the Calendar invitation and Google Meet details.';
+    button.hidden = booking.meet;
+  } catch {
+    status.textContent = 'Your appointment is pending. If the payment went through, check again or contact the office with your Stripe receipt reference.';
+    button.hidden = false;
+  } finally {
+    button.disabled = false;
+  }
+}
+document.getElementById('retry').addEventListener('click', checkBooking);
+checkBooking();
+</script>

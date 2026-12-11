@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client document upload | PALS</title>
+<style>body{font:1.125rem system-ui;background:#f8f5ed;color:#16263e;margin:4rem auto;padding:1rem;max-width:36rem}button,input{font:inherit}button{padding:.5rem 1rem}a{color:inherit}</style>
+<main>
+<h1>Client document upload</h1>
+<p>Use the private link provided by the office. You can upload one PDF at a time, up to 5 MB per file.</p>
+<form id="upload" hidden>
+<label for="file">Choose a PDF</label>
+<input type="file" id="file" accept=".pdf,application/pdf" required>
+<p><button>Upload document</button></p>
+</form>
+<p id="status" role="status"></p>
+<p><a href="/">Return to the Virtual Office</a></p>
+</main>
+<script>
+const token = new URLSearchParams(location.hash.slice(1)).get('access');
+history.replaceState(null, '', '/portal');
+const form = document.getElementById('upload');
+const status = document.getElementById('status');
+form.hidden = !token;
+if (!token) status.textContent = 'Open the full private upload link from the office.';
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = form.querySelector('button');
+  const file = document.getElementById('file').files[0];
+  if (!file || file.size > 5 * 1024 * 1024) {
+    status.textContent = 'Choose a PDF file up to 5 MB.';
+    return;
+  }
+  button.disabled = true;
+  status.textContent = 'Uploading your document…';
+  try {
+    const response = await fetch('/api/portal/upload', {
+      method: 'POST', headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/pdf',
+        'X-Document-Name': file.name.replace(/[^a-zA-Z0-9_. -]/g, '_').slice(0, 100)}, body: file
+    });
+    const result = await response.json();
+    status.textContent = response.ok ? 'Your document was uploaded.' : result.error;
+    if (response.ok) form.reset();
+  } catch {
+    status.textContent = 'The upload could not be confirmed. Contact the office if the issue continues.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
