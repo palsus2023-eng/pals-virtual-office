@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Paralegal Assistant Law Support LLC virtual office. Start with an initial review or book a 30-minute consultation.">
+<meta name="description" content="Paralegal Assistant Law Support LLC virtual office. Book a 30-minute consultation and request an initial document or filing review.">
 <title>Live Virtual Office | Paralegal Assistant Law Support LLC</title>
 <style>
 :root {
@@ -102,7 +102,17 @@ section.content + section.content { border-top: 1px solid var(--line); }
 .review { max-width: 48rem; }
 label { display: block; font-weight: 700; margin-bottom: .45rem; }
 select { display: block; width: 100%; max-width: 28rem; min-height: 3rem; background: #fff; border: 1px solid #7486a1; border-radius: .5rem; padding: .5rem; font: inherit; color: inherit; }
-.result:empty, #answer:empty { display: none; }
+.intake-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.2rem; }
+.intake-wide { grid-column: 1 / -1; }
+.intake-grid select { max-width: none; }
+.intake-grid input, .intake-grid textarea { width: 100%; min-width: 0; min-height: 3rem; padding: .6rem .7rem; border: 1px solid #7486a1; border-radius: .5rem; background: #fff; color: inherit; font: inherit; }
+.intake-grid textarea { resize: vertical; }
+.intake-grid small { display: block; margin-top: .3rem; color: var(--muted); }
+.intake-grid label { margin-bottom: .25rem; }
+#review-feedback { margin-bottom: 0; }
+button.btn { cursor: pointer; font: inherit; font-weight: 700; }
+@media (max-width: 580px) { .intake-grid { grid-template-columns: 1fr; } }
+.result:empty, #answer:empty, #review-feedback:empty { display: none; }
 details { border-bottom: 1px solid var(--line); padding: .95rem 0; }
 summary { font-weight: 700; cursor: pointer; }
 footer { padding: 1.8rem 0; background: var(--navy); color: white; }
@@ -126,18 +136,68 @@ footer p { margin: .4rem 0; }
 <main id="main">
 <div class="hero"><div class="wrap hero-grid">
 <div><p class="eyebrow">Live Virtual Office</p><h1>Paralegal Assistant <span>Law Support LLC</span></h1><p class="hero-service">Legal document and filing support</p><p>Get support preparing legal documents, assembling court filing materials, and organizing records for estate and business matters.</p>
-<div class="actions"><a class="btn gold" href="https://buy.stripe.com/28E7sKas61Ph7Qe70e2oE0n" id="checkout" target="_blank" rel="noopener">Book a $25 Consultation</a><a class="btn light" href="#review">Start an Initial Review</a></div></div>
+<div class="actions"><a class="btn gold" href="https://buy.stripe.com/28E7sKas61Ph7Qe70e2oE0n" id="checkout" target="_blank" rel="noopener">Book a $25 Consultation</a><a class="btn light" href="#review">Request an Initial Review</a></div></div>
 <aside class="panel" aria-label="How booking works"><h2>Book a consultation</h2><p class="price"><strong>$25</strong><span>30 minutes on Google Meet</span></p><ol><li>Pay securely through Stripe.</li><li>After checkout, choose and confirm your appointment on the Google Calendar booking page.</li><li>Join Google Meet using your confirmed appointment invitation.</li></ol><p>Monday–Friday, 9 a.m.–5 p.m. Pacific</p></aside>
 </div></div>
 <section class="content" id="services"><div class="wrap"><h2>Paralegal services</h2><div class="cards">
-<a class="card" href="#review" data-service="documents"><h3>Document preparation</h3><p>Organize information and prepare documents using the details you provide.</p><span class="card-action" aria-hidden="true">Start an Initial Review →</span></a>
-<a class="card" href="#review" data-service="filing"><h3>Court filing support</h3><p>Get procedural assistance assembling, organizing, and reviewing your filing materials for completeness.</p><span class="card-action" aria-hidden="true">Start an Initial Review →</span></a>
-<a class="card" href="#review" data-service="estate"><h3>Trusts, wills, and estates</h3><p>Prepare for document intake and collect the information needed for your requested documents.</p><span class="card-action" aria-hidden="true">Start an Initial Review →</span></a>
-<a class="card" href="#review" data-service="business"><h3>Corporate and business documents</h3><p>Get support organizing business records, forms, and other administrative documents.</p><span class="card-action" aria-hidden="true">Start an Initial Review →</span></a>
+<a class="card" href="#review" data-service="documents"><h3>Document preparation</h3><p>Organize information and prepare documents using the details you provide.</p><span class="card-action" aria-hidden="true">Request an Initial Review →</span></a>
+<a class="card" href="#review" data-service="filing"><h3>Court filing support</h3><p>Get procedural assistance assembling, organizing, and reviewing your filing materials for completeness.</p><span class="card-action" aria-hidden="true">Request an Initial Review →</span></a>
+<a class="card" href="#review" data-service="estate"><h3>Trusts, wills, and estates</h3><p>Prepare for document intake and collect the information needed for your requested documents.</p><span class="card-action" aria-hidden="true">Request an Initial Review →</span></a>
+<a class="card" href="#review" data-service="business"><h3>Corporate and business documents</h3><p>Get support organizing business records, forms, and other administrative documents.</p><span class="card-action" aria-hidden="true">Request an Initial Review →</span></a>
 </div></div></section>
-<section class="content review-section" id="review"><div class="wrap"><h2>Initial Review</h2><p class="muted">Choose the type of matter to see what to gather for your initial review.</p><div class="review">
-<label for="service">What do you need help with?</label><select id="service"><option value="">Choose a service</option><option value="documents">Document preparation</option><option value="filing">Court filing support</option><option value="estate">Trusts, wills, and estates</option><option value="business">Corporate and business documents</option></select>
-<p class="result" id="result" role="status"></p><p>Keep private case details, identification numbers, and attachments out of your initial email.</p><a class="btn dark" id="contact" href="mailto:palsus2023@gmail.com?subject=Initial%20Review">Email the Virtual Office</a></div></div></section>
+<section class="content review-section" id="review">
+  <div class="wrap">
+    <h2>Initial Review</h2>
+    <p class="muted">Bring one document or filing question to your paid $25, 30-minute consultation. We can identify missing documents or information and go over the filing steps. The office quotes extensive document or case-file review separately before work begins.</p>
+    <div class="review">
+      <ol>
+        <li><a href="#checkout">Pay for your consultation</a> and choose an appointment in Google Calendar.</li>
+        <li>Prepare your request below and send the email draft to the office. Include your Stripe receipt reference so staff can confirm payment.</li>
+        <li>If documents are needed, the office will tell you how to provide them. Keep attachments and confidential details out of the first email.</li>
+      </ol>
+      <form id="review-form" method="post">
+        <div class="intake-grid">
+          <div>
+            <label for="service">Service</label>
+            <select name="service" id="service" required><option value="">Choose a service</option><option value="documents">Document preparation</option><option value="filing">Court filing support</option><option value="estate">Trusts, wills, and estates</option><option value="business">Corporate and business documents</option></select>
+          </div>
+          <div>
+            <label for="case-stage">Matter status</label>
+            <select name="stage" id="case-stage" required><option value="">Choose a status</option><option>Existing court case</option><option>Preparing a new filing</option><option>Document review without a court case</option></select>
+          </div>
+          <div>
+            <label for="court">Court or jurisdiction (optional)</label>
+            <input name="court" id="court" maxlength="100" placeholder="For example, Las Vegas Justice Court">
+          </div>
+          <div>
+            <label for="case-number">Public case number (optional)</label>
+            <input name="caseNumber" id="case-number" maxlength="60" autocomplete="off" aria-describedby="case-hint">
+            <small id="case-hint">Leave blank for sealed or confidential matters.</small>
+          </div>
+          <div>
+            <label for="deadline">Next known deadline (optional)</label>
+            <input type="date" name="deadline" id="deadline">
+          </div>
+          <div>
+            <label for="receipt">Stripe receipt reference</label>
+            <input name="receipt" id="receipt" maxlength="100" required autocomplete="off" aria-describedby="receipt-hint">
+            <small id="receipt-hint">Use the reference on your receipt. Keep card details private.</small>
+          </div>
+          <div class="intake-wide">
+            <label for="review-question">What should we review?</label>
+            <textarea id="review-question" name="question" maxlength="650" rows="4" required aria-describedby="question-hint"></textarea>
+            <small id="question-hint">Name one document or filing step and briefly describe the help you need.</small>
+          </div>
+        </div>
+        <p class="result" id="result" role="status"></p>
+        <button class="btn dark" id="contact" type="submit" disabled>Open review request in email</button>
+        <p id="review-feedback" role="status"></p>
+        <a id="review-email" hidden>Reopen the email draft</a>
+        <noscript><p><a href="mailto:palsus2023@gmail.com?subject=Initial%20Review%20Request">Email an Initial Review request</a> with the service, your question, and your Stripe receipt reference.</p></noscript>
+      </form>
+    </div>
+  </div>
+</section>
 <section class="content" id="help"><div class="wrap"><h2>Appointment help</h2>
 <details><summary>I paid. How do I confirm my appointment?</summary><p>Your appointment is confirmed only when you receive a Calendar invitation. If checkout completed and the booking page did not open, contact the office with your receipt reference.</p></details>
 <details><summary>Where do I find my Google Meet link?</summary><p>Open the Calendar invitation or its confirmation email and select Join with Google Meet. Check the date and time zone before joining. If your invitation is missing, email the office.</p></details>
@@ -159,8 +219,6 @@ const contact = document.querySelector('#contact');
 function updateReview() {
   const selection = services[serviceSelect.value];
   result.textContent = selection ? selection[1] : '';
-  const subject = selection ? 'Initial Review - ' + selection[0] : 'Initial Review';
-  contact.href = 'mailto:palsus2023@gmail.com?subject=' + encodeURIComponent(subject);
   for (const card of serviceCards) {
     card.dataset.selected = String(card.dataset.service === serviceSelect.value);
   }
@@ -175,7 +233,38 @@ for (const card of serviceCards) {
 }
 serviceSelect.addEventListener('change', updateReview);
 updateReview();
-const answers={price:'A 30-minute consultation costs $25. Use the secure checkout above.',hours:'Monday–Friday, 9 a.m.–5 p.m. Pacific.',paid:'Choose and confirm a time on the Google Calendar booking page you reached after payment. Contact the office with your receipt reference if you need help.',documents:'Use the initial review above to identify what documents to gather.'};
+
+const reviewForm = document.querySelector('#review-form');
+const reviewFeedback = document.querySelector('#review-feedback');
+contact.disabled = false;
+reviewForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const form = new FormData(reviewForm);
+  const service = services[form.get('service')];
+  const stage = form.get('stage').trim();
+  const question = form.get('question').trim();
+  const receipt = form.get('receipt').trim();
+  if (!service || !stage || !question || !receipt) {
+    reviewFeedback.textContent = 'Choose a service and matter status, describe the item to review, and enter your receipt reference.';
+    return;
+  }
+  const optionalFields = [['Court or jurisdiction', 'court'], ['Public case number', 'caseNumber'], ['Next known deadline', 'deadline']];
+  const lines = ['Service: ' + service[0], 'Matter status: ' + stage, 'Stripe receipt reference: ' + receipt];
+  for (const [label, key] of optionalFields) {
+    const value = form.get(key).trim();
+    if (value) lines.push(label + ': ' + value);
+  }
+  lines.push('', 'Item and question for review:', question);
+  const subject = encodeURIComponent('Initial Review Request - ' + service[0]);
+  const body = encodeURIComponent(lines.join('\r\n'));
+  reviewFeedback.textContent = 'Send the draft from your email app to finish submitting your request.';
+  const emailLink = document.querySelector('#review-email');
+  emailLink.href = 'mailto:palsus2023@gmail.com?subject=' + subject + '&body=' + body;
+  emailLink.hidden = false;
+  emailLink.click();
+});
+
+const answers={price:'A 30-minute consultation costs $25. Use the secure checkout above.',hours:'Monday–Friday, 9 a.m.–5 p.m. Pacific.',paid:'Choose and confirm a time on the Google Calendar booking page you reached after payment. Contact the office with your receipt reference if you need help.',documents:'Use Initial Review to request help with one document or filing question during your paid consultation.'};
 document.querySelector('#question').addEventListener('change',e=>{document.querySelector('#answer').textContent=answers[e.target.value]||'';});
 const checkout=document.querySelector('#checkout');fetch('/api/status').then(r=>r.json()).then(status=>{if(!status.booking)return;document.querySelector('.panel ol li:nth-child(2)').textContent='After payment, we book the next available 30-minute appointment during office hours. Contact the office if you need a different time.';checkout.addEventListener('click',async e=>{e.preventDefault();if(checkout.dataset.busy)return;checkout.dataset.busy='1';checkout.textContent='Opening secure checkout…';try{const r=await fetch('/api/checkout',{method:'POST'});const d=await r.json();if(!r.ok||!d.url||new URL(d.url).hostname!=='checkout.stripe.com')throw Error();location.assign(d.url);}catch{checkout.textContent='Retry $25 consultation';delete checkout.dataset.busy;alert('Checkout temporarily unavailable. Please retry or contact the office.');}});}).catch(()=>{});
 </script>
