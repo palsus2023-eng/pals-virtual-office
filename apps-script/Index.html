@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paralegal Assistant Law Support LLC virtual office. Book a 30-minute consultation and request an initial document or filing review.">
+<title>Live Virtual Office | Paralegal Assistant Law Support LLC</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #112544;
+  --navy: #102b50;
+  --muted: #455875;
+  --paper: #f6f8fc;
+  --line: #dbe3ef;
+  --accent: #a56614;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.wrap { max-width: 76rem; margin: auto; padding-inline: clamp(1.2rem, 5vw, 3.8rem); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; }
+header { background: #fffefb; border-bottom: 1px solid var(--line); }
+.wordmark { display: flex; align-items: center; gap: .7rem; font-weight: 750; line-height: 1.25; letter-spacing: .05em; text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 2.55rem; height: 2.55rem; border-radius: .65rem; background: var(--navy); color: #f6e0bc; font: 1.65rem Georgia, serif; }
+.wordmark small { display: block; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+nav { display: flex; flex-wrap: wrap; gap: clamp(.65rem, 2vw, 1.65rem); font-size: .9rem; font-weight: 650; }
+nav a { text-decoration: none; }
+nav a:hover, summary:hover { text-decoration: underline; text-underline-offset: .25em; }
+.hero {
+  color: #fff;
+  padding: clamp(3.2rem, 7vw, 6rem) 0;
+  background:
+    radial-gradient(ellipse at 89% 3%, #365783 0%, transparent 53%),
+    linear-gradient(125deg, #0a1c37, #142f55 65%, #23466e);
+  border-bottom: 4px solid #d6ae66;
+}
+
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(18rem, 1fr); gap: clamp(1.8rem, 5vw, 5.5rem); align-items: center; }
+.eyebrow { color: #f5cc87; font-weight: 700; font-size: .83rem; letter-spacing: .14em; text-transform: uppercase; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.02; margin: 0 0 .8rem; letter-spacing: -.045em; }
+h1 { font-size: clamp(2.7rem, 6vw, 5.4rem); color: #fff; }
+h1 span { display: block; }
+.hero-service { display: block; margin: 1.15rem 0 .35rem; color: #f5cc87; font-size: clamp(1.25rem, 2.6vw, 2rem); font-weight: 680; line-height: 1.2; letter-spacing: -.025em; }
+h2 { font-size: clamp(2rem, 4vw, 3.3rem); }
+.hero p { max-width: 34rem; }
+.hero-service + p { margin-top: .65rem; font-size: 1.05rem; color: #e0e9f8; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .55rem 1.15rem; border: 1px solid transparent; border-radius: .55rem; text-decoration: none; font-weight: 700; }
+.gold { background: #f2ca83; color: #142844; }
+.gold:hover { background: #ffe1aa; }
+.dark { background: var(--navy); color: #fff; }
+.dark:hover { background: #204473; }
+.light { border-color: #aabed9; color: #fff; }
+.light:hover { background: #27466c; }
+.hero :focus-visible { outline-color: #ffe1aa; }
+.panel {
+  background: #fcfdff;
+  color: var(--ink);
+  border: 1px solid #ffffffa6;
+  border-radius: 1.3rem;
+  padding: clamp(1.45rem, 3vw, 2.2rem);
+  box-shadow: 0 24px 55px #050e2655;
+}
+.panel h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); }
+.panel p, .panel ol { color: var(--muted); }
+.panel ol { padding: 0; list-style: none; counter-reset: booking; }
+.panel li { position: relative; counter-increment: booking; padding-left: 2.3rem; margin-bottom: .85rem; }
+.panel li::before {
+  content: counter(booking);
+  position: absolute;
+  left: 0;
+  top: .05rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #183151;
+  background: #f8e5bd;
+  font-size: .78rem;
+  font-weight: 750;
+}
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .65rem; padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
+.price strong { font-size: 2.25rem; color: var(--navy); line-height: 1; }
+
+section.content { padding: clamp(2.7rem, 6vw, 5rem) 0; }
+section.content + section.content { border-top: 1px solid var(--line); }
+.muted { color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+.card, .review { background: #fffefb; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1.25rem, 3vw, 2rem); }
+.card { display: flex; flex-direction: column; text-decoration: none; border-top: 3px solid #dbb372; min-height: 11rem; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.card:hover, .card:focus-visible, .card[data-selected="true"] { border-color: #a77a3b; box-shadow: 0 12px 28px #23466e20; }
+.card:hover { transform: translateY(-4px); }
+.card-action { display: block; margin-top: auto; padding-top: .9rem; color: #234c7d; font-weight: 750; font-size: .9rem; }
+.card h3 { margin: 0 0 .35rem; font-size: 1.16rem; }
+.card p { margin: 0; color: var(--muted); }
+.review-section { background: linear-gradient(110deg, #e5edf9, #f5f7fc); }
+#review { scroll-margin-top: 1.5rem; }
+.result:not(:empty) { background: #f0f5ff; border-left: 3px solid #b58138; padding: .85rem 1rem; }
+.review { max-width: 48rem; }
+label { display: block; font-weight: 700; margin-bottom: .45rem; }
+select { display: block; width: 100%; max-width: 28rem; min-height: 3rem; background: #fff; border: 1px solid #7486a1; border-radius: .5rem; padding: .5rem; font: inherit; color: inherit; }
+.intake-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.2rem; }
+.intake-wide { grid-column: 1 / -1; }
+.intake-grid select { max-width: none; }
+.intake-grid input, .intake-grid textarea { width: 100%; min-width: 0; min-height: 3rem; padding: .6rem .7rem; border: 1px solid #7486a1; border-radius: .5rem; background: #fff; color: inherit; font: inherit; }
+.intake-grid textarea { resize: vertical; }
+.intake-grid small { display: block; margin-top: .3rem; color: var(--muted); }
+.intake-grid label { margin-bottom: .25rem; }
+#review-feedback { margin-bottom: 0; }
+button.btn { cursor: pointer; font: inherit; font-weight: 700; }
+@media (max-width: 580px) { .intake-grid { grid-template-columns: 1fr; } }
+.result:empty, #answer:empty, #review-feedback:empty { display: none; }
+details { border-bottom: 1px solid var(--line); padding: .95rem 0; }
+summary { font-weight: 700; cursor: pointer; }
+footer { padding: 1.8rem 0; background: var(--navy); color: white; }
+footer p { margin: .4rem 0; }
+.skip { position: absolute; left: -1000px; }
+.skip:focus { left: 1rem; top: 1rem; background: white; padding: .5rem; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}
+@media (max-width: 760px) {
+  .hero-grid, .cards { grid-template-columns: 1fr; }
+  .head { align-items: flex-start; flex-direction: column; padding-block: .85rem; }
+
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap head"><a class="wordmark" href="#main"><span class="brand-mark" aria-hidden="true">P</span><span>Paralegal Assistant Law Support LLC<small>THE PARALEGAL™ LIVE VIRTUAL OFFICE</small></span></a><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#review">Initial Review</a><a href="#help">Appointment help</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap hero-grid">
+<div><p class="eyebrow">Live Virtual Office</p><h1>Paralegal Assistant <span>Law Support LLC</span></h1><p class="hero-service">Legal document and filing support</p><p>Get support preparing legal documents, assembling court filing materials, and organizing records for estate and business matters.</p>
+<div class="actions"><a class="btn gold" href="https://buy.stripe.com/28E7sKas61Ph7Qe70e2oE0n" id="checkout" target="_blank" rel="noopener">Book a $25 Consultation</a><a class="btn light" href="#review">Request an Initial Review</a></div></div>
+<aside class="panel" aria-label="How booking works"><h2>Book a consultation</h2><p class="price"><strong>$25</strong><span>30 minutes on Google Meet</span></p><ol><li>Pay securely through Stripe.</li><li>After checkout, choose and confirm your appointment on the Google Calendar booking page.</li><li>Join Google Meet using your confirmed appointment invitation.</li></ol><p>Monday–Friday, 9 a.m.–5 p.m. Pacific</p></aside>
+</div></div>
+<section class="content" id="services"><div class="wrap"><h2>Paralegal services</h2><div class="cards">
+<a class="card" href="#review" data-service="documents"><h3>Document preparation</h3><p>Organize information and prepare documents using the details you provide.</p><span class="card-action" aria-hidden="true">Request an Initial Review →</span></a>
+<a class="card" href="#review" data-service="filing"><h3>Court filing support</h3><p>Get procedural assistance assembling, organizing, and reviewing your filing materials for completeness.</p><span class="card-action" aria-hidden="true">Request an Initial Review →</span></a>
+<a class="card" href="#review" data-service="estate"><h3>Trusts, wills, and estates</h3><p>Prepare for document intake and collect the information needed for your requested documents.</p><span class="card-action" aria-hidden="true">Request an Initial Review →</span></a>
+<a class="card" href="#review" data-service="business"><h3>Corporate and business documents</h3><p>Get support organizing business records, forms, and other administrative documents.</p><span class="card-action" aria-hidden="true">Request an Initial Review →</span></a>
+</div></div></section>
+<section class="content review-section" id="review">
+  <div class="wrap">
+    <h2>Initial Review</h2>
+    <p class="muted">Bring one document or filing question to your paid $25, 30-minute consultation. We can identify missing documents or information and go over the filing steps. The office quotes extensive document or case-file review separately before work begins.</p>
+    <div class="review">
+      <ol>
+        <li><a href="#checkout">Pay for your consultation</a> and choose an appointment in Google Calendar.</li>
+        <li>Prepare your request below and send the email draft to the office. Include your Stripe receipt reference so staff can confirm payment.</li>
+        <li>If documents are needed, the office will tell you how to provide them. Keep attachments and confidential details out of the first email.</li>
+      </ol>
+      <form id="review-form" method="post">
+        <div class="intake-grid">
+          <div>
+            <label for="service">Service</label>
+            <select name="service" id="service" required><option value="">Choose a service</option><option value="documents">Document preparation</option><option value="filing">Court filing support</option><option value="estate">Trusts, wills, and estates</option><option value="business">Corporate and business documents</option></select>
+          </div>
+          <div>
+            <label for="case-stage">Matter status</label>
+            <select name="stage" id="case-stage" required><option value="">Choose a status</option><option>Existing court case</option><option>Preparing a new filing</option><option>Document review without a court case</option></select>
+          </div>
+          <div>
+            <label for="court">Court or jurisdiction (optional)</label>
+            <input name="court" id="court" maxlength="100" placeholder="For example, Las Vegas Justice Court">
+          </div>
+          <div>
+            <label for="case-number">Public case number (optional)</label>
+            <input name="caseNumber" id="case-number" maxlength="60" autocomplete="off" aria-describedby="case-hint">
+            <small id="case-hint">Leave blank for sealed or confidential matters.</small>
+          </div>
+          <div>
+            <label for="deadline">Next known deadline (optional)</label>
+            <input type="date" name="deadline" id="deadline">
+          </div>
+          <div>
+            <label for="receipt">Stripe receipt reference</label>
+            <input name="receipt" id="receipt" maxlength="100" required autocomplete="off" aria-describedby="receipt-hint">
+            <small id="receipt-hint">Use the reference on your receipt. Keep card details private.</small>
+          </div>
+          <div class="intake-wide">
+            <label for="review-question">What should we review?</label>
+            <textarea id="review-question" name="question" maxlength="650" rows="4" required aria-describedby="question-hint"></textarea>
+            <small id="question-hint">Name one document or filing step and briefly describe the help you need.</small>
+          </div>
+        </div>
+        <p class="result" id="result" role="status"></p>
+        <button class="btn dark" id="contact" type="submit" disabled>Open review request in email</button>
+        <p id="review-feedback" role="status"></p>
+        <a id="review-email" hidden>Reopen the email draft</a>
+        <noscript><p><a href="mailto:palsus2023@gmail.com?subject=Initial%20Review%20Request">Email an Initial Review request</a> with the service, your question, and your Stripe receipt reference.</p></noscript>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="content" id="help"><div class="wrap"><h2>Appointment help</h2>
+<details><summary>I paid. How do I confirm my appointment?</summary><p>Your appointment is confirmed only when you receive a Calendar invitation. If checkout completed and the booking page did not open, contact the office with your receipt reference.</p></details>
+<details><summary>Where do I find my Google Meet link?</summary><p>Open the Calendar invitation or its confirmation email and select Join with Google Meet. Check the date and time zone before joining. If your invitation is missing, email the office.</p></details>
+<details><summary>How do I change or check my booking?</summary><p>Use your original Calendar confirmation or contact <a href="mailto:palsus2023@gmail.com?subject=Virtual%20Office%20booking%20help">the office</a> with your appointment date and time. Keep the confirmation private because it can include controls that change the booking.</p></details>
+</div></section>
+<section class="content" id="reception"><div class="wrap"><h2>Office information</h2><p>Find answers about office hours, appointments, and document assistance.</p><div class="review"><label for="question">How can we help?</label><select id="question"><option value="">Choose a topic</option><option value="price">Consultation price</option><option value="hours">Office hours</option><option value="paid">Already paid</option><option value="documents">Document assistance</option></select><p id="answer" role="status"></p><a class="btn dark" href="mailto:palsus2023@gmail.com?subject=Virtual%20Office%20appointment%20request">Request appointment by email</a></div></div></section></main>
+<footer><div class="wrap"><p><strong>Paralegal Assistant Law Support LLC</strong></p><p>Document and procedural assistance only. We do not provide legal advice or court representation.</p><p><a href="mailto:palsus2023@gmail.com">palsus2023@gmail.com</a></p></div></footer>
+<script>
+if (location.hash === '#diagnostic') location.replace('#review');
+const services = {
+  documents: ['Document preparation', 'Gather the document names, any existing drafts, and your deadline.'],
+  filing: ['Court filing support', 'Gather the court name, case number, current docket entries, and any filing deadline.'],
+  estate: ['Trusts, wills, and estates', 'Gather a list of existing documents and a general description of what you want prepared.'],
+  business: ['Corporate and business documents', 'Gather the business name, jurisdiction, and the type of document you need.']
+};
+const serviceSelect = document.querySelector('#service');
+const result = document.querySelector('#result');
+const contact = document.querySelector('#contact');
+function updateReview() {
+  const selection = services[serviceSelect.value];
+  result.textContent = selection ? selection[1] : '';
+  for (const card of serviceCards) {
+    card.dataset.selected = String(card.dataset.service === serviceSelect.value);
+  }
+}
+const serviceCards = document.querySelectorAll('[data-service]');
+for (const card of serviceCards) {
+  card.addEventListener('click', () => {
+    serviceSelect.value = card.dataset.service;
+    updateReview();
+    serviceSelect.focus({preventScroll: true});
+  });
+}
+serviceSelect.addEventListener('change', updateReview);
+updateReview();
+
+const reviewForm = document.querySelector('#review-form');
+const reviewFeedback = document.querySelector('#review-feedback');
+contact.disabled = false;
+reviewForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const form = new FormData(reviewForm);
+  const service = services[form.get('service')];
+  const stage = form.get('stage').trim();
+  const question = form.get('question').trim();
+  const receipt = form.get('receipt').trim();
+  if (!service || !stage || !question || !receipt) {
+    reviewFeedback.textContent = 'Choose a service and matter status, describe the item to review, and enter your receipt reference.';
+    return;
+  }
+  const optionalFields = [['Court or jurisdiction', 'court'], ['Public case number', 'caseNumber'], ['Next known deadline', 'deadline']];
+  const lines = ['Service: ' + service[0], 'Matter status: ' + stage, 'Stripe receipt reference: ' + receipt];
+  for (const [label, key] of optionalFields) {
+    const value = form.get(key).trim();
+    if (value) lines.push(label + ': ' + value);
+  }
+  lines.push('', 'Item and question for review:', question);
+  const subject = encodeURIComponent('Initial Review Request - ' + service[0]);
+  const body = encodeURIComponent(lines.join('\r\n'));
+  reviewFeedback.textContent = 'Send the draft from your email app to finish submitting your request.';
+  const emailLink = document.querySelector('#review-email');
+  emailLink.href = 'mailto:palsus2023@gmail.com?subject=' + subject + '&body=' + body;
+  emailLink.hidden = false;
+  emailLink.click();
+});
+
+const answers={price:'A 30-minute consultation costs $25. Use the secure checkout above.',hours:'Monday–Friday, 9 a.m.–5 p.m. Pacific.',paid:'Choose and confirm a time on the Google Calendar booking page you reached after payment. Contact the office with your receipt reference if you need help.',documents:'Use Initial Review to request help with one document or filing question during your paid consultation.'};
+document.querySelector('#question').addEventListener('change',e=>{document.querySelector('#answer').textContent=answers[e.target.value]||'';});
+</script>
+</body>
+</html>
