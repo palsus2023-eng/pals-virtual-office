@@ -1,0 +1,3 @@
+# PALS Apps Script migration
+
+Copy Code.gs and Index.html into a new project at https://script.google.com/ using the PALS Google account. Set project timezone to America/Los_Angeles. Deploy as Web app, execute as Me, access Anyone (if permitted by account). Test the /exec URL in a signed-out browser. The original live Stripe Payment Link is retained; the original Node API calls are removed. Booking follows the existing Stripe payment link configuration; verify its post-payment destination. Automated Calendar/Meet booking, receipt verification and authenticated uploads are not migrated in this version. Do not collect confidential documents through the public page. Existing Render deployment and QR codes remain unchanged.
